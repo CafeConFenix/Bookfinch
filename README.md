@@ -5,7 +5,7 @@
 <h1 align="center">Bookfinch</h1>
 
 <p align="center">
-  <strong>Search and download free, legal books from 21 open sources at once.</strong><br>
+  <strong>Search and download books from 21 open catalogues at once.</strong><br>
   One search box, merged results, the format you prefer. No dependencies.
 </p>
 
@@ -17,7 +17,7 @@
 
 ---
 
-Bookfinch is a small desktop app (Tkinter, standard library only) that queries **21 free and legal book sources**
+Bookfinch is a small desktop app (Tkinter, standard library only) that queries **21 open book and research sources**
 in parallel: Open Library, Project Gutenberg, Google Books, Internet Archive, Wikisource, Zenodo, OpenAlex, DOAB,
 OAPEN, LibriVox, Wikimedia Commons, Library of Congress, Gallica/BnF, Unglue.it, Wolne Lektury, Europeana,
 textos.info, Feedbooks, Wikibooks, DSpace repositories (Digital.CSIC, e-Archivo UC3M) and CORE.
@@ -55,7 +55,7 @@ On Windows you can also double-click `run.bat`.
 
 **Prebuilt Windows `.exe`:** build it yourself (below) or grab the zip produced by the GitHub Actions workflow.
 If `portable.txt` sits next to `Bookfinch.exe`, everything the app saves lives in the `data` folder beside it, so you
-can carry it on a USB stick. Delete `portable.txt` to store data in `%APPDATA%\Bookfinch` instead.
+can carry it on a USB stick. Delete `portable.txt` to store data in `%APPDATA%\\Bookfinch` instead.
 
 ## Usage
 
@@ -67,7 +67,7 @@ can carry it on a USB stick. Delete `portable.txt` to store data in `%APPDATA%\B
 - **☰ More**: export results to CSV, view the error log, open the data folder.
 - **⚙ Settings**: your own search sites (`{q}` is replaced by what you typed), optional API keys for Google Books,
   Europeana and CORE, and a contact address that is added to the User-Agent (Open Library and other free APIs ask for it).
-- **Also search the web ▾** opens sites that have no public API (Amazon Kindle, Smashwords, Hispana, Dialnet, and more) in your browser.
+- **Also search the web ▾** opens sites that have no public API (Amazon Kindle, Smashwords, Hispana, Dialnet, and more).
 
 > The CSV export uses `;` as the delimiter and a UTF-8 BOM, so it opens directly in Excel on most European locales.
 
@@ -77,8 +77,8 @@ can carry it on a USB stick. Delete `portable.txt` to store data in `%APPDATA%\B
 
 | Command | Result |
 |---|---|
-| `build.bat` | A single portable `dist\Bookfinch.exe` plus `dist\Bookfinch-portable.zip` (unpacks into `%TEMP%` on launch: slightly slower start) |
-| `build.bat dir` | A folder `dist\Bookfinch\` (starts faster, fewer antivirus warnings). **The `.exe` only works inside its folder, next to `_internal`** |
+| `build.bat` | A single portable `dist\\Bookfinch.exe` plus `dist\\Bookfinch-portable.zip` (unpacks into `%TEMP%` on launch: slightly slower start) |
+| `build.bat dir` | A folder `dist\\Bookfinch\\` (starts faster, fewer antivirus warnings). **The `.exe` only works inside its folder, next to `_internal`** |
 
 The script creates an isolated environment, installs PyInstaller, **runs the tests** and only builds if they pass.
 
@@ -99,7 +99,7 @@ If Windows SmartScreen warns about an "unknown publisher", that is normal for un
 *More info → Run anyway*.
 
 <details>
-<summary><strong>"Failed to load Python DLL … \_internal\python3xx.dll"</strong></summary>
+<summary><strong>"Failed to load Python DLL … \\_internal\\python3xx.dll"</strong></summary>
 
 This is folder mode (`build.bat dir`) with the `.exe` moved **without** its `_internal` subfolder. Copy the whole
 `Bookfinch` folder (or create a shortcut to the `.exe`), or build with plain `build.bat`, which produces a single `.exe`.
@@ -112,13 +112,17 @@ When building, prefer Python 3.12 or 3.13 over a freshly released version.
 Bookfinch started life as a tool for finding books in Spanish, and that support is still a strength: Spanish
 stop words are ignored when matching, `es_ES`/`Castellano` are recognised as Spanish, and several sources
 (Europeana, which aggregates Hispana and the BNE; textos.info; Digital.CSIC and e-Archivo UC3M) are included
-largely for Spanish-language material. Most modern Spanish books are still under copyright, so no legal tool can
-show them: what Bookfinch can do is reach *all* the open Hispanic collections without losing books on technicalities.
+largely for Spanish-language material. Most modern Spanish books are still under copyright, so legal access
+does not automatically mean a book can be freely downloaded or redistributed.
 
 ## Status and limitations
 
-- Only open-access and public-domain sources are used (no piracy sites). Lending (Open Library / Internet Archive)
-  needs an account on their website: the app only takes you to the page.
+- Bookfinch searches open-access catalogues and public-domain collections; this does **not** mean every item is public domain
+  or that every file can be redistributed. Open access is not the same as copyright-free.
+- **Licensing:** Bookfinch does not independently verify the licence or rights status of every record or downloadable file.
+  Check the item's licence/rights statement and the source's terms before downloading for reuse, sharing or redistribution.
+  If a record has no clear licence information, do not assume that redistribution is permitted.
+- Lending (Open Library / Internet Archive) needs an account on their website: the app only takes you to the page.
 - **Honest warning:** several sources (Wolne Lektury, Gallica, Unglue.it, Library of Congress, Wikimedia Commons,
   Europeana, textos.info, Feedbooks, Wikibooks, DSpace 7 repositories, CORE) were written from their public documentation
   without being able to test them against the live servers. If one fails, the status bar says so
@@ -129,7 +133,7 @@ show them: what Bookfinch can do is reach *all* the open Hispanic collections wi
 - The Biblioteca Virtual Miguel de Cervantes and the Biblioteca Digital Hispánica offer no search API with downloads;
   their content reaches Bookfinch partly through Europeana and through the *Also search the web* menu.
 - Every search sends what you type to the sources listed above, and nothing else.
-- Settings and log live in `data\` next to the program (portable mode) or in `%APPDATA%\Bookfinch`.
+- Settings and log live in `data\\` next to the program (portable mode) or in `%APPDATA%\\Bookfinch`.
 
 ## Development
 
