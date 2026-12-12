@@ -13,6 +13,11 @@ import queue  # noqa: E402
 from bookfinch import merge, models, net, settings, sources  # noqa: E402
 from bookfinch.models import LANGS, make_item  # noqa: E402
 
+
+def safe_test_url(url):
+    """Permit only the local HTTP fixture URLs used by NetTests."""
+    return models.safe_url(url)
+
 ES = LANGS["Spanish"]
 
 
@@ -592,12 +597,17 @@ class NetTests(unittest.TestCase):
     def setUpClass(cls):
         cls.srv = HTTPServer(("127.0.0.1", 0), Handler)
         cls.base = "http://127.0.0.1:%d" % cls.srv.server_address[1]
+        # These tests intentionally use a loopback-only fixture server.
+        from unittest.mock import patch
+        cls._network_validation_patch = patch.object(net, "_validate_network_url", side_effect=lambda url: safe_test_url(url))
+        cls._network_validation_patch.start()
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         net.BACKOFF = (0, 0)
 
     @classmethod
     def tearDownClass(cls):
         cls.srv.shutdown()
+        cls._network_validation_patch.stop()
 
     def setUp(self):
         HITS.clear()
