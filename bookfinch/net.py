@@ -1,6 +1,5 @@
 """Network: bounded requests, validated public destinations and safe downloads."""
 import gzip
-import io
 import ipaddress
 import json
 import os
@@ -81,7 +80,7 @@ def _validate_network_url(url):
         if parts.username is not None or parts.password is not None:
             raise ValueError("URL credentials are not allowed")
         host = parts.hostname
-        if not host or host.endswith(".") is False and not host.strip():
+        if not host:
             raise ValueError("Invalid URL host")
         port = parts.port or (443 if parts.scheme.lower() == "https" else 80)
         if not 1 <= port <= 65535:
