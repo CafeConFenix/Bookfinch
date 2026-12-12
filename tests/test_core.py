@@ -599,7 +599,10 @@ class NetTests(unittest.TestCase):
         cls.base = "http://127.0.0.1:%d" % cls.srv.server_address[1]
         # These tests intentionally use a loopback-only fixture server.
         from unittest.mock import patch
-        cls._network_validation_patch = patch.object(net, "_validate_network_url", side_effect=lambda url: safe_test_url(url))
+        cls._real_network_validator = net._validate_network_url
+        cls._network_validation_patch = patch.object(
+            net, "_validate_network_url",
+            side_effect=lambda url: True if url.startswith(cls.base) else cls._real_network_validator(url))
         cls._network_validation_patch.start()
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         net.BACKOFF = (0, 0)
