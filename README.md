@@ -5,6 +5,12 @@
 <h1 align="center">Bookfinch</h1>
 
 <p align="center">
+  <a href="https://github.com/CafeConFenix/Bookfinch/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/CafeConFenix/Bookfinch?label=latest%20release"></a>
+  <img alt="Downloads" src="https://img.shields.io/github/downloads/CafeConFenix/Bookfinch/total?label=downloads">
+  <img alt="Stars" src="https://img.shields.io/github/stars/CafeConFenix/Bookfinch?style=flat&label=stars">
+</p>
+
+<p align="center">
   <strong>Search and download books from 21 open catalogues at once.</strong><br>
   One search box, merged results, the format you prefer. No dependencies.
 </p>
@@ -53,7 +59,7 @@ python app.py
 
 On Windows you can also double-click `run.bat`.
 
-**Prebuilt Windows `.exe`:** build it yourself (below) or grab the zip produced by the GitHub Actions workflow.
+**Prebuilt Windows app:** download the latest portable ZIP from [GitHub Releases](https://github.com/CafeConFenix/Bookfinch/releases/latest). Extract the folder and run `Bookfinch.exe`. You can also build it yourself (below).
 If `portable.txt` sits next to `Bookfinch.exe`, everything the app saves lives in the `data` folder beside it, so you
 can carry it on a USB stick. Delete `portable.txt` to store data in `%APPDATA%\\Bookfinch` instead.
 
